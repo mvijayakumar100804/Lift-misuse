@@ -1,0 +1,44 @@
+Virtual environment:
+
+To create a virtual environment:
+python -m venv venv
+
+To activate virtual environment:
+Windows:
+venv\Scripts\activate
+
+Linux, Raspberry pi:
+source venv/bin/activate
+
+To install requirements:
+Windows:
+pip install -r requirements_windows.txt
+
+Linux, Raspberry Pi:
+pip install -r requirements_raspi.txt
+
+To run the project:
+python main.py
+
+In config:
+
+Video:
+stream1 = "videos/lift_sample.mp4"
+stream1_roi = "config/stream1_roi.json"
+
+Camera stream:
+stream2 = "rtsp://admin:12345@192.168.1.111:554/Streaming/Channels/101?tcp"
+stream2_roi = "config/stream2_roi.json"
+
+To run multiple cameras set stream{number} = "{rtsp url}" 
+and stream{number}_roi = "config/stream{number}_roi.json" in config file.
+
+Follow the variable camera pattern in config.
+
+Put mac address in config to send cloud and for notification.
+For testing
+mac = "1C:1B:B5:25:46:9E"
+Autosec application
+Username: testuser@test.com
+Password: Password1$
+Location: Tirupur Location

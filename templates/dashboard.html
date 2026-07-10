@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goods Elevator Misuse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Monitoring Console</p>
+        <h1>Goods Elevator Misuse</h1>
+        <p class="hero-copy">Manage camera status, live previews, removal, and ROI drawing from a browser instead of Tkinter.</p>
+      </div>
+      <div class="hero-card">
+        <span class="hero-stat-label">Active Cameras</span>
+        <strong id="camera-count">{{ cameras|length }}</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Camera Management</h2>
+            <p>Live status refreshes automatically.</p>
+          </div>
+          <button id="refresh-button" class="ghost-button" type="button">Refresh</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Camera Name / ID</th>
+                <th>Source</th>
+                <th>ROI Path</th>
+                <th>Status</th>
+                <th>View</th>
+                <th>Remove</th>
+                <th>Draw New ROI</th>
+              </tr>
+            </thead>
+            <tbody id="camera-table-body">
+              {% for camera in cameras %}
+              <tr data-camera-id="{{ camera.camera_id }}">
+                <td>{{ camera.camera_id }}</td>
+                <td class="wrap">{{ camera.source }}</td>
+                <td class="wrap">{{ camera.roi_path }}</td>
+                <td>
+                  <span class="status-pill {{ 'status-running' if camera.running else 'status-idle' }}">{{ camera.status }}</span>
+                  {% if camera.last_error %}
+                  <div class="row-meta">{{ camera.last_error }}</div>
+                  {% endif %}
+                </td>
+                <td><button class="action-button" data-action="view" data-camera-id="{{ camera.camera_id }}" type="button">View</button></td>
+                <td><button class="danger-button" data-action="remove" data-camera-id="{{ camera.camera_id }}" type="button">Remove</button></td>
+                <td><button class="secondary-button" data-action="roi" data-camera-id="{{ camera.camera_id }}" type="button">Draw New ROI</button></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="message-bar" class="message-bar hidden" aria-live="polite"></div>
+
+  <dialog id="viewer-modal" class="modal">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">Live Preview</p>
+          <h3 id="viewer-title">Camera Preview</h3>
+        </div>
+        <button class="ghost-button" type="button" data-close="viewer-modal">Close</button>
+      </div>
+      <div class="stream-wrap">
+        <img id="viewer-image" alt="Camera stream">
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="roi-modal" class="modal">
+    <div class="modal-card modal-xl">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">ROI Editor</p>
+          <h3 id="roi-title">Draw ROI</h3>
+        </div>
+        <div class="modal-actions">
+          <button id="clear-roi-button" class="ghost-button" type="button">Clear</button>
+          <button class="ghost-button" type="button" data-close="roi-modal">Close</button>
+        </div>
+      </div>
+      <p class="modal-copy">Click to add polygon points. Use at least 3 points, then press Save ROI.</p>
+      <div class="roi-stage">
+        <img id="roi-image" alt="ROI frame">
+        <canvas id="roi-canvas"></canvas>
+      </div>
+      <div class="roi-footer">
+        <span id="roi-point-count">0 points</span>
+        <button id="save-roi-button" class="action-button" type="button">Save ROI</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    window.__INITIAL_CAMERAS__ = {{ cameras | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+:root {
+  --bg: #f6f1e8;
+  --panel: rgba(255, 252, 246, 0.94);
+  --panel-strong: #fffaf0;
+  --ink: #1e1d19;
+  --muted: #6d685d;
+  --line: rgba(62, 52, 35, 0.14);
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --danger: #b42318;
+  --shadow: 0 20px 60px rgba(36, 29, 18, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.12), transparent 28%),
+    radial-gradient(circle at top right, rgba(217, 119, 6, 0.14), transparent 24%),
+    linear-gradient(180deg, #fbf7ef 0%, #f3eadf 100%);
+}
+
+.page-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 20px 40px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--accent-strong);
+}
+
+.hero h1,
+.panel h2,
+.modal h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.03em;
+}
+
+.hero-copy,
+.panel-head p,
+.modal-copy,
+.row-meta {
+  color: var(--muted);
+}
+
+.hero-card,
+.panel,
+.modal-card {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  min-width: 180px;
+  padding: 20px 24px;
+  text-align: right;
+}
+
+.hero-stat-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#camera-count {
+  display: block;
+  margin-top: 6px;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panel-head,
+.modal-head,
+.modal-actions,
+.roi-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.table-wrap {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.wrap {
+  max-width: 300px;
+  word-break: break-word;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgba(109, 104, 93, 0.12);
+}
+
+.status-running {
+  color: var(--accent-strong);
+  background: rgba(15, 118, 110, 0.12);
+}
+
+.status-idle {
+  color: #6b4f12;
+  background: rgba(217, 119, 6, 0.14);
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.action-button {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-button,
+.ghost-button {
+  background: rgba(30, 29, 25, 0.08);
+  color: var(--ink);
+}
+
+.danger-button {
+  background: rgba(180, 35, 24, 0.12);
+  color: var(--danger);
+}
+
+.message-bar {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 360px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  color: white;
+  background: rgba(30, 29, 25, 0.9);
+  box-shadow: var(--shadow);
+  z-index: 30;
+}
+
+.message-bar.error {
+  background: rgba(180, 35, 24, 0.92);
+}
+
+.hidden {
+  display: none;
+}
+
+.modal {
+  width: min(95vw, 1400px);
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.modal::backdrop {
+  background: rgba(30, 29, 25, 0.58);
+  backdrop-filter: blur(6px);
+}
+
+.modal-card {
+  padding: 20px;
+  background: var(--panel-strong);
+}
+
+.modal-wide {
+  width: min(95vw, 1100px);
+}
+
+.modal-xl {
+  width: min(95vw, 1380px);
+}
+
+.stream-wrap,
+.roi-stage {
+  position: relative;
+  margin-top: 16px;
+  background: #0d1117;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.stream-wrap img,
+#roi-image,
+#roi-canvas {
+  display: block;
+  width: 100%;
+}
+
+#roi-image {
+  position: relative;
+  z-index: 1;
+}
+
+#roi-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: crosshair;
+}
+
+.roi-footer {
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .panel-head,
+  .modal-head,
+  .roi-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-card {
+    width: 100%;
+    text-align: left;
+  }
+}
